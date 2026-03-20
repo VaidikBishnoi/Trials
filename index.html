@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baithak — Chai Lounge & Cafe, Patiala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --clay:#B5541A;
+  --clay-light:#D4743A;
+  --cream:#FBF6EE;
+  --dark:#1C1208;
+  --mid:#3A2410;
+  --smoke:#F5EDE0;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  color:var(--cream);
+  overflow-x:hidden;
+}
+
+/* ── SPLASH ── */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--dark);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.splash-bg-slide{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1.5s ease;
+  filter:brightness(.28) saturate(1.4);
+}
+.splash-bg-slide.active{opacity:1}
+#splash::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,0) 25%,rgba(28,18,8,.75) 100%);
+  pointer-events:none;z-index:1;
+}
+.splash-content{
+  position:relative;z-index:2;text-align:center;
+  animation:fadeUp 1.3s .3s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+
+.splash-eyebrow{
+  font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--clay-light);margin-bottom:1.5rem;opacity:.9;
+}
+.splash-logo{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.5rem,12vw,8rem);
+  font-weight:900;color:#fff;line-height:.9;
+  letter-spacing:-.03em;
+  text-shadow:0 0 120px rgba(181,84,26,.4),0 4px 30px rgba(0,0,0,.8);
+}
+.splash-logo-sub{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-weight:300;
+  font-size:.32em;color:var(--clay-light);
+  letter-spacing:.2em;margin-top:.5em;text-transform:uppercase;
+}
+.splash-rule{
+  width:80px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--clay),transparent);
+  margin:2rem auto;
+}
+.splash-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,2.5vw,1.3rem);
+  font-weight:300;font-style:italic;
+  color:rgba(255,255,255,.68);
+  letter-spacing:.06em;margin-bottom:3rem;
+}
+.btn-enter{
+  font-family:'DM Sans',sans-serif;
+  font-size:.75rem;letter-spacing:.32em;text-transform:uppercase;
+  color:#fff;background:transparent;
+  border:1px solid var(--clay);
+  padding:1rem 3.2rem;cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:box-shadow .4s,color .4s;
+}
+.btn-enter::before{
+  content:'';position:absolute;inset:0;
+  background:var(--clay);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .45s cubic-bezier(.77,0,.18,1);
+}
+.btn-enter:hover::before{transform:scaleX(1)}
+.btn-enter:hover{box-shadow:0 12px 40px rgba(181,84,26,.4);color:#fff}
+.btn-enter span{position:relative;z-index:1}
+
+/* ── NAV ── */
+nav#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:1.6rem 3.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background .5s,padding .5s,border .5s;
+}
+nav#navbar.scrolled{
+  background:rgba(28,18,8,.94);
+  backdrop-filter:blur(16px);
+  padding:1rem 3.5rem;
+  border-bottom:1px solid rgba(181,84,26,.18);
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.4rem;font-weight:700;
+  color:#fff;text-decoration:none;letter-spacing:.02em;
+}
+.nav-logo em{color:var(--clay-light);font-style:italic}
+.nav-links{display:flex;gap:2.8rem;list-style:none}
+.nav-links a{
+  font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);text-decoration:none;
+  position:relative;transition:color .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--clay);
+  transform:scaleX(0);transition:transform .35s;
+}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* ── HERO ── */
+.site-hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1600&auto=format&fit=crop&q=85') center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.site-hero::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(28,18,8,.45),rgba(28,18,8,.1) 50%,rgba(28,18,8,.8));
+}
+.hero-inner{
+  position:relative;text-align:center;z-index:1;
+  animation:fadeUp 1s .2s both;
+}
+.eyebrow{
+  font-size:.7rem;letter-spacing:.38em;text-transform:uppercase;
+  color:var(--clay-light);margin-bottom:1.2rem;display:block;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,8vw,6.5rem);font-weight:900;
+  color:#fff;line-height:.95;letter-spacing:-.02em;
+  text-shadow:0 4px 40px rgba(0,0,0,.6);
+}
+.hero-title em{color:var(--clay-light);font-style:italic;display:block}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,2.2vw,1.25rem);font-style:italic;font-weight:300;
+  color:rgba(255,255,255,.75);margin-top:1.2rem;letter-spacing:.06em;
+}
+.hero-cta{
+  display:inline-block;margin-top:2.6rem;
+  font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--clay-light);border:1px solid var(--clay);
+  padding:.9rem 2.4rem;text-decoration:none;
+  transition:all .4s;
+}
+.hero-cta:hover{background:var(--clay);color:#fff}
+
+/* ── CATEGORY PANELS ── */
+.panels{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  height:100vh;min-height:560px;
+}
+.panel{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end;
+  padding-bottom:4.5rem;cursor:pointer;
+}
+.panel-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  transition:transform .9s cubic-bezier(.25,.46,.45,.94),filter .6s;
+  filter:brightness(.48) saturate(1.15);
+}
+.panel:hover .panel-bg{transform:scale(1.07);filter:brightness(.35) saturate(1.5)}
+.panel::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,18,8,.94) 0%,rgba(28,18,8,.05) 60%);
+  transition:background .4s;
+}
+.panel:hover::after{background:linear-gradient(to top,rgba(28,18,8,.98) 0%,rgba(28,18,8,.18) 60%)}
+.panel:not(:last-child){border-right:1px solid rgba(181,84,26,.2)}
+.panel-content{
+  position:relative;z-index:1;text-align:center;
+  transform:translateY(12px);transition:transform .5s ease;
+}
+.panel:hover .panel-content{transform:translateY(0)}
+.panel-icon{font-size:2.2rem;display:block;margin-bottom:.9rem;filter:drop-shadow(0 4px 14px rgba(181,84,26,.5))}
+.panel-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3vw,2.8rem);font-weight:700;
+  color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.7);
+}
+.panel-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.92rem;font-style:italic;font-weight:300;
+  color:rgba(255,255,255,.55);margin-top:.4rem;
+  opacity:0;transition:opacity .4s .1s;
+}
+.panel:hover .panel-sub{opacity:1}
+.panel-btn{
+  display:inline-block;margin-top:1.6rem;
+  font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;
+  color:#fff;background:var(--clay);
+  padding:.65rem 2rem;border:none;cursor:pointer;
+  text-decoration:none;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .4s .12s,transform .4s .12s,background .3s;
+}
+.panel:hover .panel-btn{opacity:1;transform:translateY(0)}
+.panel-btn:hover{background:var(--clay-light)}
+
+.panel-chai .panel-bg{background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop&q=85&hue-rotate=30')}
+.panel-chai .panel-bg{background-image:url('https://images.unsplash.com/photo-1567922045116-2a00fae2ed03?w=800&auto=format&fit=crop&q=85')}
+.panel-food .panel-bg{background-image:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop&q=85')}
+.panel-vibes .panel-bg{background-image:url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&auto=format&fit=crop&q=85')}
+
+/* ── STORY STRIP ── */
+.story{
+  padding:7rem 3rem;position:relative;overflow:hidden;
+  background:#100c07;text-align:center;
+}
+.story-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&auto=format&fit=crop&q=60') center/cover;
+  opacity:.06;
+}
+.story-inner{position:relative;max-width:680px;margin:0 auto}
+.story-quote{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.7rem,4vw,2.8rem);font-style:italic;font-weight:400;
+  color:#fff;line-height:1.35;
+}
+.story-quote em{color:var(--clay-light)}
+.story-attr{margin-top:2rem;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+
+/* ── FOOD SECTIONS ── */
+.food-section{padding:7rem 3.5rem;max-width:1380px;margin:0 auto}
+.sec-header{text-align:center;margin-bottom:4.5rem}
+.sec-eyebrow{font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--clay-light);display:block;margin-bottom:.9rem}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;
+  color:var(--cream);line-height:1.1;
+}
+.sec-title em{color:var(--clay-light);font-style:italic}
+.sec-rule{width:55px;height:1px;background:linear-gradient(90deg,transparent,var(--clay),transparent);margin:.9rem auto 0}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:3px;
+}
+.item{
+  position:relative;overflow:hidden;
+  aspect-ratio:3/4;background:var(--mid);
+}
+.item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s cubic-bezier(.25,.46,.45,.94),filter .5s;
+  filter:brightness(.76) saturate(1.15);
+}
+.item:hover img{transform:scale(1.08);filter:brightness(.5) saturate(1.4)}
+.item-over{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,18,8,.97) 0%,rgba(28,18,8,.02) 55%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.8rem;
+}
+.item-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;font-weight:700;color:#fff;
+}
+.item-desc{
+  font-family:'Cormorant Garamond',serif;
+  font-size:.88rem;font-style:italic;
+  color:rgba(255,255,255,.52);margin-top:.3rem;
+  opacity:0;transform:translateY(7px);
+  transition:opacity .4s,transform .4s;
+}
+.item:hover .item-desc{opacity:1;transform:translateY(0)}
+.item-price{font-size:1rem;font-weight:500;color:var(--clay-light);margin-top:.7rem}
+.item-cart{
+  margin-top:.9rem;align-self:flex-start;
+  font-size:.67rem;letter-spacing:.25em;text-transform:uppercase;
+  color:#fff;background:var(--clay);
+  border:none;padding:.55rem 1.5rem;cursor:pointer;
+  opacity:0;transform:translateY(6px);
+  transition:opacity .35s .08s,transform .35s .08s,background .3s;
+}
+.item:hover .item-cart{opacity:1;transform:translateY(0)}
+.item-cart:hover{background:var(--clay-light)}
+
+#sec-chai{background:var(--dark)}
+#sec-food{background:#110d08}
+#sec-drinks{background:#0d0a06}
+
+/* ── CONTACT ── */
+#contact{
+  padding:7rem 3.5rem;
+  background:var(--dark);
+  border-top:1px solid rgba(181,84,26,.12);
+}
+.contact-wrap{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;
+}
+.contact-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:700;
+  color:var(--cream);margin-bottom:2.2rem;
+}
+.contact-title em{color:var(--clay-light);font-style:italic;display:block}
+.c-rule{width:40px;height:1px;background:var(--clay);margin-bottom:2.5rem}
+.c-items{display:flex;flex-direction:column;gap:1.6rem}
+.c-item{display:flex;gap:1.1rem;align-items:flex-start}
+.c-ico{font-size:1.15rem;color:var(--clay-light);margin-top:.05rem}
+.c-label{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--clay-light);display:block;margin-bottom:.3rem}
+.c-val{color:rgba(255,255,255,.58);font-size:.9rem;line-height:1.75}
+.c-val a{color:var(--clay-light);text-decoration:none;transition:color .3s}
+.c-val a:hover{color:#fff}
+.map-wrap{
+  background:var(--mid);
+  aspect-ratio:4/3;border-radius:1px;overflow:hidden;
+}
+.map-wrap iframe{width:100%;height:100%;border:none;filter:grayscale(100%) invert(80%) contrast(95%)}
+
+/* ── FOOTER ── */
+footer{
+  background:#090604;padding:2.5rem 3.5rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  border-top:1px solid rgba(181,84,26,.08);
+}
+.f-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--clay-light)}
+.f-logo em{color:rgba(255,255,255,.3);font-size:.85em;font-style:normal}
+.f-links{display:flex;gap:2rem;list-style:none}
+.f-links a{font-size:.67rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);text-decoration:none;transition:color .3s}
+.f-links a:hover{color:var(--clay-light)}
+.f-copy{font-size:.7rem;color:rgba(255,255,255,.22);letter-spacing:.08em}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:5000;
+  background:var(--clay);color:#fff;
+  font-size:.78rem;font-weight:500;letter-spacing:.04em;
+  padding:.85rem 1.8rem;
+  transform:translateY(80px);opacity:0;
+  transition:all .5s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .panels{grid-template-columns:1fr;height:auto}
+  .panel{height:60vw;min-height:260px;justify-content:flex-end;padding-bottom:2.5rem}
+  .panel:not(:last-child){border-right:none;border-bottom:1px solid rgba(181,84,26,.2)}
+  .panel-sub,.panel-btn{opacity:1;transform:none}
+  .grid{grid-template-columns:1fr 1fr}
+  .contact-wrap{grid-template-columns:1fr}
+  nav#navbar,.food-section,#contact{padding-left:1.8rem;padding-right:1.8rem}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .grid{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SPLASH ══ -->
+<div id="splash">
+  <div class="splash-bg-slide active" style="background-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&auto=format&fit=crop&q=80')"></div>
+  <div class="splash-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1400&auto=format&fit=crop&q=80')"></div>
+  <div class="splash-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=1400&auto=format&fit=crop&q=80')"></div>
+  <div class="splash-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1400&auto=format&fit=crop&q=80')"></div>
+  <div class="splash-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1518481701373-76b59c2e9a38?w=1400&auto=format&fit=crop&q=80')"></div>
+
+  <div class="splash-content">
+    <p class="splash-eyebrow">Ranjit Nagar · Patiala · Punjab</p>
+    <h1 class="splash-logo">
+      Baithak
+      <span class="splash-logo-sub">Chai Lounge &amp; Cafe</span>
+    </h1>
+    <div class="splash-rule"></div>
+    <p class="splash-tagline">Tasty food. Chill vibes. Special chai, every time.</p>
+    <button class="btn-enter" id="enter-btn"><span>Enter &nbsp;→</span></button>
+  </div>
+</div>
+
+<!-- ══ MAIN SITE ══ -->
+<div id="site" style="display:none;opacity:0;transition:opacity .8s ease">
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Baithak <em>Cafe</em></a>
+    <ul class="nav-links">
+      <li><a href="#contact">Home Delivery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="site-hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Patiala's Favourite Chill Spot</span>
+      <h1 class="hero-title">
+        Sip, Eat &amp;
+        <em>Just Baithak</em>
+      </h1>
+      <p class="hero-sub">A special &amp; unique chai lounge where every cup tells a story.</p>
+      <a href="#panels" class="hero-cta">Explore the Menu</a>
+    </div>
+  </section>
+
+  <!-- PANELS -->
+  <section class="panels" id="panels">
+
+    <div class="panel panel-chai">
+      <div class="panel-bg"></div>
+      <div class="panel-content">
+        <span class="panel-icon">☕</span>
+        <h2 class="panel-title">Chai &amp; Coffee</h2>
+        <p class="panel-sub">Masala, Kulhad, Desi &amp; specialty brews</p>
+        <a href="#sec-chai" class="panel-btn">Explore</a>
+      </div>
+    </div>
+
+    <div class="panel panel-food">
+      <div class="panel-bg"></div>
+      <div class="panel-content">
+        <span class="panel-icon">🍕</span>
+        <h2 class="panel-title">Food</h2>
+        <p class="panel-sub">Tasty bites, snacks &amp; full plates</p>
+        <a href="#sec-food" class="panel-btn">Explore</a>
+      </div>
+    </div>
+
+    <div class="panel panel-vibes">
+      <div class="panel-bg"></div>
+      <div class="panel-content">
+        <span class="panel-icon">🥤</span>
+        <h2 class="panel-title">Drinks</h2>
+        <p class="panel-sub">Shakes, coolers &amp; refreshing sips</p>
+        <a href="#sec-drinks" class="panel-btn">Explore</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── CHAI & COFFEE ── -->
+  <section id="sec-chai">
+    <div class="food-section">
+      <div class="sec-header reveal">
+        <span class="sec-eyebrow">The Star of the Show</span>
+        <h2 class="sec-title">Chai &amp; <em>Coffee</em></h2>
+        <div class="sec-rule"></div>
+      </div>
+      <div class="grid">
+        <div class="item reveal">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop&q=85" alt="Masala Chai" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Masala Chai</span>
+            <span class="item-desc">Aromatic blend of ginger, cardamom &amp; spices brewed to perfection</span>
+            <span class="item-price">₹40</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d1">
+          <img src="https://images.unsplash.com/photo-1596952954288-16862d37405b?w=600&auto=format&fit=crop&q=85" alt="Kulhad Chai" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Kulhad Chai</span>
+            <span class="item-desc">Traditional clay cup chai — earthy, fragrant &amp; deeply satisfying</span>
+            <span class="item-price">₹50</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d2">
+          <img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff?w=600&auto=format&fit=crop&q=85" alt="Cutting Chai" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Cutting Chai</span>
+            <span class="item-desc">The OG half-cup strong brew — Baithak's most ordered chai</span>
+            <span class="item-price">₹30</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&auto=format&fit=crop&q=85" alt="Cappuccino" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Cappuccino</span>
+            <span class="item-desc">Velvety espresso with frothy milk — smooth &amp; bold</span>
+            <span class="item-price">₹90</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d1">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&auto=format&fit=crop&q=85" alt="Cold Coffee" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Cold Coffee</span>
+            <span class="item-desc">Chilled, creamy blended coffee — a Baithak crowd favourite</span>
+            <span class="item-price">₹100</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d2">
+          <img src="https://images.unsplash.com/photo-1518481701373-76b59c2e9a38?w=600&auto=format&fit=crop&q=85" alt="Adrak Wali Chai" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Adrak Wali Chai</span>
+            <span class="item-desc">Fiery ginger-forward brew — warming, sharp &amp; unforgettable</span>
+            <span class="item-price">₹45</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <div class="story">
+    <div class="story-bg"></div>
+    <div class="story-inner reveal">
+      <p class="story-quote">"Not just a cafe — it's a <em>feeling</em>. Come, sit down, and stay a while."</p>
+      <p class="story-attr">— Baithak Chai Lounge &amp; Cafe, Patiala</p>
+    </div>
+  </div>
+
+  <!-- ── FOOD ── -->
+  <section id="sec-food">
+    <div class="food-section">
+      <div class="sec-header reveal">
+        <span class="sec-eyebrow">Tasty &amp; Filling</span>
+        <h2 class="sec-title">Our <em>Food</em></h2>
+        <div class="sec-rule"></div>
+      </div>
+      <div class="grid">
+        <div class="item reveal">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&auto=format&fit=crop&q=85" alt="Pizza" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Pizza</span>
+            <span class="item-desc">Loaded veg &amp; non-veg pizzas with house-special sauce</span>
+            <span class="item-price">₹149 onwards</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d1">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&auto=format&fit=crop&q=85" alt="Burger" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Burgers</span>
+            <span class="item-desc">Crispy, juicy burgers — veg &amp; chicken options available</span>
+            <span class="item-price">₹89 onwards</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d2">
+          <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&auto=format&fit=crop&q=85" alt="Maggi" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Masala Maggi</span>
+            <span class="item-desc">Spiced-up Maggi the way Patiala likes it — perfect with chai</span>
+            <span class="item-price">₹59</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal">
+          <img src="https://images.unsplash.com/photo-1528736235302-52922df5c122?w=600&auto=format&fit=crop&q=85" alt="Cheese Garlic Bread" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Cheese Garlic Bread</span>
+            <span class="item-desc">Toasted, garlicky, loaded with stretchy cheese — a crowd staple</span>
+            <span class="item-price">₹99</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d1">
+          <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&auto=format&fit=crop&q=85" alt="Momos" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Momos</span>
+            <span class="item-desc">Steamed &amp; fried momos with house chilli dip</span>
+            <span class="item-price">₹69 onwards</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d2">
+          <img src="https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?w=600&auto=format&fit=crop&q=85" alt="Paneer Tikka" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Paneer Tikka</span>
+            <span class="item-desc">Smoky grilled paneer cubes with mint chutney — must try</span>
+            <span class="item-price">₹120</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DRINKS ── -->
+  <section id="sec-drinks">
+    <div class="food-section">
+      <div class="sec-header reveal">
+        <span class="sec-eyebrow">Cool &amp; Refreshing</span>
+        <h2 class="sec-title">Shakes &amp; <em>Drinks</em></h2>
+        <div class="sec-rule"></div>
+      </div>
+      <div class="grid">
+        <div class="item reveal">
+          <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&auto=format&fit=crop&q=85" alt="Mango Shake" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Mango Shake</span>
+            <span class="item-desc">Thick, pulpy mango milkshake — seasonal &amp; irresistible</span>
+            <span class="item-price">₹100</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d1">
+          <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=600&auto=format&fit=crop&q=85" alt="Oreo Shake" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Oreo Shake</span>
+            <span class="item-desc">Blended Oreo &amp; vanilla shake — rich, creamy &amp; indulgent</span>
+            <span class="item-price">₹120</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d2">
+          <img src="https://images.unsplash.com/photo-1494500764479-0c8f2919a3d8?w=600&auto=format&fit=crop&q=85" alt="Lemonade" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Mint Lemonade</span>
+            <span class="item-desc">Fresh lime squeezed with muddled mint &amp; chaat masala</span>
+            <span class="item-price">₹70</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal">
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&auto=format&fit=crop&q=85" alt="Lassi" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Punjabi Lassi</span>
+            <span class="item-desc">Thick, sweet, desi lassi — because this is Patiala</span>
+            <span class="item-price">₹60</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d1">
+          <img src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=600&auto=format&fit=crop&q=85" alt="Chocolate Shake" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Chocolate Shake</span>
+            <span class="item-desc">Belgian chocolate blended with premium ice cream</span>
+            <span class="item-price">₹110</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+        <div class="item reveal d2">
+          <img src="https://images.unsplash.com/photo-1560023907-5f339617ea30?w=600&auto=format&fit=crop&q=85" alt="Rose Sharbat" loading="lazy">
+          <div class="item-over">
+            <span class="item-name">Rose Sharbat</span>
+            <span class="item-desc">Chilled rooh afza &amp; rose — a classic Punjab summer sip</span>
+            <span class="item-price">₹50</span>
+            <button class="item-cart">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-wrap">
+      <div class="reveal">
+        <h2 class="contact-title">Come &amp; <em>Baithak</em></h2>
+        <div class="c-rule"></div>
+        <div class="c-items">
+          <div class="c-item">
+            <span class="c-ico">📍</span>
+            <div>
+              <span class="c-label">Location</span>
+              <p class="c-val">Ranjit Nagar, Patiala<br>Punjab — 147001</p>
+            </div>
+          </div>
+          <div class="c-item">
+            <span class="c-ico">📞</span>
+            <div>
+              <span class="c-label">Call / WhatsApp</span>
+              <p class="c-val">
+                <a href="tel:+919354453078">+91 93544 53078</a><br>
+                <a href="https://wa.me/919354453078" target="_blank">WhatsApp Order</a>
+              </p>
+            </div>
+          </div>
+          <div class="c-item">
+            <span class="c-ico">📸</span>
+            <div>
+              <span class="c-label">Instagram</span>
+              <p class="c-val">
+                <a href="https://instagram.com/baithak.official" target="_blank">@baithak.official</a>
+              </p>
+            </div>
+          </div>
+          <div class="c-item">
+            <span class="c-ico">🕗</span>
+            <div>
+              <span class="c-label">Hours</span>
+              <p class="c-val">Open Daily<br>11:00 AM – 11:00 PM</p>
+            </div>
+          </div>
+          <div class="c-item">
+            <span class="c-ico">🚚</span>
+            <div>
+              <span class="c-label">Home Delivery</span>
+              <p class="c-val">Available on <a href="https://www.swiggy.com/city/patiala/baithak-patiala-city-rest1309663" target="_blank">Swiggy</a> &amp; <a href="https://www.zomato.com/patiala/baithak-ranjit-nagar" target="_blank">Zomato</a><br>Call us directly for quick orders</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap reveal d1">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13737.8!2d76.3709!3d30.3215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3910260a8a6eaaab%3A0x4c1dff30a56fcd21!2sRanjit%20Nagar%2C%20Patiala%2C%20Punjab!5e0!3m2!1sen!2sin!4v1680000000000"
+          title="Baithak Cafe location" allowfullscreen loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-logo">Baithak <em>Chai Lounge &amp; Cafe</em></div>
+    <ul class="f-links">
+      <li><a href="#sec-chai">Chai &amp; Coffee</a></li>
+      <li><a href="#sec-food">Food</a></li>
+      <li><a href="#sec-drinks">Drinks</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="f-copy">© 2024 Baithak Cafe · Ranjit Nagar, Patiala</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── SPLASH BG SLIDESHOW ── */
+const slides = document.querySelectorAll('.splash-bg-slide');
+let cur = 0;
+setInterval(()=>{
+  slides[cur].classList.remove('active');
+  cur = (cur+1) % slides.length;
+  slides[cur].classList.add('active');
+}, 3500);
+
+/* ── 7 RANDOM TRANSITIONS ── */
+function mk(css){
+  const d = document.createElement('div');
+  d.style.cssText = css;
+  document.body.appendChild(d);
+  return d;
+}
+function go(el, prop, val, cb){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    el.style[prop]=val;
+    el.addEventListener('transitionend',function h(){
+      el.removeEventListener('transitionend',h); cb();
+    },{once:true});
+  }));
+}
+
+const transitions = [
+  // 1. Chai pour — warm orange curtain top-to-bottom
+  (cb)=>{
+    const d = mk(`position:fixed;inset:0;z-index:9998;
+      background:linear-gradient(135deg,#B5541A,#D4743A);
+      transform:scaleY(0);transform-origin:top;
+      transition:transform .55s cubic-bezier(.87,0,.13,1)`);
+    go(d,'transform','scaleY(1)',()=>{
+      d.style.transformOrigin='bottom';
+      go(d,'transform','scaleY(0)',()=>{ d.remove(); cb(); });
+    });
+  },
+  // 2. Steam burst — radial cream flash
+  (cb)=>{
+    const d = mk(`position:fixed;inset:0;z-index:9998;
+      background:#FBF6EE;
+      clip-path:circle(0% at 50% 50%);
+      transition:clip-path .65s cubic-bezier(.77,0,.18,1)`);
+    go(d,'clipPath','circle(120% at 50% 50%)',()=>{
+      d.style.transition='opacity .45s ease';
+      go(d,'opacity','0',()=>{ d.remove(); cb(); });
+    });
+  },
+  // 3. Dark brew — left-to-right slide
+  (cb)=>{
+    const d = mk(`position:fixed;inset:0;z-index:9998;
+      background:linear-gradient(160deg,#3A2410,#1C1208);
+      transform:translateX(-100%);
+      transition:transform .5s cubic-bezier(.77,0,.18,1)`);
+    go(d,'transform','translateX(0)',()=>{
+      go(d,'transform','translateX(100%)',()=>{ d.remove(); cb(); });
+    });
+  },
+  // 4. Milk splash — white radial expand
+  (cb)=>{
+    const d = mk(`position:fixed;inset:0;z-index:9998;
+      background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 70%);
+      opacity:0;transform:scale(.3);
+      transition:opacity .35s ease,transform .65s cubic-bezier(.25,.46,.45,.94)`);
+    d.style.opacity='1'; d.style.transform='scale(2.8)';
+    setTimeout(()=>{ d.style.opacity='0'; setTimeout(()=>{ d.remove(); cb(); },420); },330);
+  },
+  // 5. Clay wipe — diagonal
+  (cb)=>{
+    const d = mk(`position:fixed;inset:0;z-index:9998;
+      background:#1C1208;
+      clip-path:polygon(0 0,0 0,0 100%,0 100%);
+      transition:clip-path .55s cubic-bezier(.77,0,.18,1)`);
+    go(d,'clipPath','polygon(0 0,100% 0,100% 100%,0 100%)',()=>{
+      go(d,'clipPath','polygon(100% 0,100% 0,100% 100%,100% 100%)',()=>{ d.remove(); cb(); });
+    });
+  },
+  // 6. Spice stripes — terracotta lines
+  (cb)=>{
+    const d = mk(`position:fixed;inset:0;z-index:9998;
+      background:repeating-linear-gradient(0deg,#B5541A 0,#B5541A 10px,#D4743A 10px,#D4743A 20px);
+      opacity:0;transform:scaleY(0);transform-origin:bottom;
+      transition:opacity .3s,transform .45s cubic-bezier(.77,0,.18,1)`);
+    d.style.opacity='.9'; d.style.transform='scaleY(1)';
+    setTimeout(()=>{
+      d.style.transformOrigin='top'; d.style.transform='scaleY(0)';
+      setTimeout(()=>{ d.style.opacity='0'; setTimeout(()=>{ d.remove(); cb(); },350); },300);
+    },350);
+  },
+  // 7. Kulhad spin — conic warmth
+  (cb)=>{
+    const d = mk(`position:fixed;inset:0;z-index:9998;
+      background:conic-gradient(#FBF6EE,#B5541A,#FBF6EE,#D4743A,#FBF6EE);
+      opacity:0;transform:scale(0) rotate(-120deg);
+      transition:opacity .3s,transform .65s cubic-bezier(.34,1.56,.64,1)`);
+    d.style.opacity='1'; d.style.transform='scale(1) rotate(0deg)';
+    setTimeout(()=>{
+      d.style.transition='opacity .4s,transform .5s ease-in';
+      d.style.opacity='0'; d.style.transform='scale(2.5) rotate(60deg)';
+      setTimeout(()=>{ d.remove(); cb(); },500);
+    },380);
+  },
+];
+
+/* ── ENTER BUTTON ── */
+document.getElementById('enter-btn').addEventListener('click',()=>{
+  const t = transitions[Math.floor(Math.random()*transitions.length)];
+  t(()=>{});
+  setTimeout(()=>{
+    const splash = document.getElementById('splash');
+    splash.style.transition='opacity .6s';
+    splash.style.opacity='0';
+    const site = document.getElementById('site');
+    site.style.display='block';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ site.style.opacity='1'; }));
+    setTimeout(()=>{ splash.style.display='none'; document.body.style.overflow=''; },700);
+  },280);
+});
+document.body.style.overflow='hidden';
+
+/* ── NAVBAR SCROLL ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+/* ── REVEAL ON SCROLL ── */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ── ORDER TOAST ── */
+const toast = document.getElementById('toast');
+let tt;
+document.querySelectorAll('.item-cart').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const n = btn.closest('.item').querySelector('.item-name').textContent;
+    toast.textContent = `✓  "${n}" added to order`;
+    toast.classList.add('show');
+    clearTimeout(tt);
+    tt = setTimeout(()=>toast.classList.remove('show'),2800);
+  });
+});
+</script>
+</body>
+</html>
